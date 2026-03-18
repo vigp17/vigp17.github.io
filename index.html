@@ -4,8 +4,6 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Vignesh Pai — ADAS Engineer & ML Researcher</title>
-
-<!-- ── OPEN GRAPH ── -->
 <meta property="og:title" content="Vignesh Pai — ADAS Engineer & ML Researcher" />
 <meta property="og:description" content="ADAS/AV engineer transitioning into ML research and quantitative finance. Building RL-based portfolio optimization systems targeting top quant firms." />
 <meta property="og:url" content="https://vigp17.github.io" />
@@ -14,175 +12,139 @@
 <meta name="twitter:title" content="Vignesh Pai — Portfolio" />
 <meta name="twitter:description" content="ADAS Engineer & ML/Quant Finance Researcher. See my projects and research." />
 <meta name="description" content="Vignesh Pai — ADAS/AV Engineer and ML Researcher. Portfolio of projects in reinforcement learning, quantitative finance, and autonomous vehicles." />
-
-<!-- ── FAVICON ── -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307090f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='16' font-weight='700' fill='%23c8a95a'%3EVP%3C/text%3E%3C/svg%3E" />
-
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
   :root {
-    --bg:       #07090f;
-    --surface:  #0f1420;
-    --border:   #1e2640;
-    --gold:     #c8a95a;
-    --gold-dim: #7a6432;
-    --text:     #e8e2d5;
-    --muted:    #7a8099;
-    --white:    #f5f0e8;
+    --bg:#07090f; --surface:#0f1420; --border:#1e2640;
+    --gold:#c8a95a; --gold-dim:#7a6432;
+    --text:#e8e2d5; --muted:#7a8099; --white:#f5f0e8;
   }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg); color: var(--text);
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 15px; line-height: 1.7; overflow-x: hidden;
-  }
-  body::before {
-    content: ''; position: fixed; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
-    opacity: 0.025; pointer-events: none; z-index: 9999;
-  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");opacity:0.025;pointer-events:none;z-index:9999}
 
-  /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 1.1rem 3rem;
-    background: rgba(7,9,15,0.92); backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold); letter-spacing: 0.04em; text-decoration: none; }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
-  .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+  nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 3rem;background:rgba(7,9,15,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold);letter-spacing:0.04em;text-decoration:none}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+  .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+  .hamburger span{display:block;width:22px;height:2px;background:var(--gold);border-radius:2px;transition:all 0.3s}
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamburger.open span:nth-child(2){opacity:0}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .mobile-menu{display:none;position:fixed;top:57px;left:0;right:0;z-index:199;background:rgba(7,9,15,0.98);border-bottom:1px solid var(--border);padding:1.5rem 2rem;flex-direction:column;gap:1.2rem}
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{font-family:'IBM Plex Mono',monospace;font-size:0.85rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;padding:0.4rem 0;border-bottom:1px solid var(--border)}
+  .mobile-menu a:hover{color:var(--gold)}
 
-  /* HAMBURGER */
-  .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
-  .hamburger span { display: block; width: 22px; height: 2px; background: var(--gold); border-radius: 2px; transition: all 0.3s; }
-  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .hamburger.open span:nth-child(2) { opacity: 0; }
-  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-  .mobile-menu { display: none; position: fixed; top: 57px; left: 0; right: 0; z-index: 199; background: rgba(7,9,15,0.98); border-bottom: 1px solid var(--border); padding: 1.5rem 2rem; flex-direction: column; gap: 1.2rem; }
-  .mobile-menu.open { display: flex; }
-  .mobile-menu a { font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; padding: 0.4rem 0; border-bottom: 1px solid var(--border); }
-  .mobile-menu a:hover { color: var(--gold); }
+  #hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:7rem 3rem 4rem;gap:2rem;position:relative;overflow:hidden}
+  .hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:0.3;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black,transparent)}
+  .hero-left{position:relative;z-index:1}
+  .avatar{width:72px;height:72px;border-radius:50%;background:var(--surface);border:2px solid var(--gold-dim);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);font-weight:700;box-shadow:0 0 0 4px rgba(200,169,90,0.08);margin-bottom:1.8rem}
+  .hero-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.8rem}
+  .hero-eyebrow::before{content:'';display:inline-block;width:2rem;height:1px;background:var(--gold)}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,4.4rem);font-weight:700;line-height:1.1;color:var(--white);margin-bottom:1.2rem}
+  h1 em{font-style:italic;color:var(--gold)}
+  .hero-sub{font-size:1rem;color:var(--muted);max-width:38ch;margin-bottom:2.4rem;font-weight:300}
+  .hero-cta-row{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.75rem 1.6rem;text-decoration:none;border-radius:2px;transition:all 0.2s;cursor:pointer;display:inline-block}
+  .btn-primary{background:var(--gold);color:var(--bg);border:1px solid var(--gold)}
+  .btn-primary:hover{background:transparent;color:var(--gold)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .btn-cv{background:transparent;color:var(--gold);border:1px solid var(--gold-dim)}
+  .btn-cv:hover{background:rgba(200,169,90,0.08);border-color:var(--gold)}
+  .hero-right{display:flex;flex-direction:column;gap:1.2rem;position:relative;z-index:1}
+  .stat-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gold-dim);padding:1.1rem 1.4rem;border-radius:3px;animation:fadeUp 0.6s ease both}
+  .stat-card:nth-child(1){animation-delay:0.1s}
+  .stat-card:nth-child(2){animation-delay:0.25s}
+  .stat-card:nth-child(3){animation-delay:0.4s}
+  .stat-label{font-family:'IBM Plex Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem}
+  .stat-value{font-size:0.9rem;color:var(--text)}
+  .stat-detail{font-size:0.8rem;color:var(--muted);margin-top:0.2rem}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 
-  /* HERO */
-  #hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 7rem 3rem 4rem; gap: 2rem; position: relative; overflow: hidden; }
-  .hero-grid-bg { position: absolute; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 60px 60px; opacity: 0.3; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent); }
-  .hero-left { position: relative; z-index: 1; }
-  .avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--surface); border: 2px solid var(--gold-dim); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); font-weight: 700; box-shadow: 0 0 0 4px rgba(200,169,90,0.08); margin-bottom: 1.8rem; }
-  .hero-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.8rem; }
-  .hero-eyebrow::before { content: ''; display: inline-block; width: 2rem; height: 1px; background: var(--gold); }
-  h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5vw, 4.4rem); font-weight: 700; line-height: 1.1; color: var(--white); margin-bottom: 1.2rem; }
-  h1 em { font-style: italic; color: var(--gold); }
-  .hero-sub { font-size: 1rem; color: var(--muted); max-width: 38ch; margin-bottom: 2.4rem; font-weight: 300; }
-  .hero-cta-row { display: flex; gap: 1rem; flex-wrap: wrap; }
-  .btn { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.75rem 1.6rem; text-decoration: none; border-radius: 2px; transition: all 0.2s; cursor: pointer; display: inline-block; }
-  .btn-primary { background: var(--gold); color: var(--bg); border: 1px solid var(--gold); }
-  .btn-primary:hover { background: transparent; color: var(--gold); }
-  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
-  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
-  .btn-cv { background: transparent; color: var(--gold); border: 1px solid var(--gold-dim); }
-  .btn-cv:hover { background: rgba(200,169,90,0.08); border-color: var(--gold); }
+  section{padding:6rem 3rem;border-top:1px solid var(--border)}
+  .section-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);color:var(--white);margin-bottom:3rem;font-weight:600}
+  .section-title span{font-style:italic;color:var(--gold)}
 
-  .hero-right { display: flex; flex-direction: column; gap: 1.2rem; position: relative; z-index: 1; }
-  .stat-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--gold-dim); padding: 1.1rem 1.4rem; border-radius: 3px; animation: fadeUp 0.6s ease both; }
-  .stat-card:nth-child(1) { animation-delay: 0.1s; }
-  .stat-card:nth-child(2) { animation-delay: 0.25s; }
-  .stat-card:nth-child(3) { animation-delay: 0.4s; }
-  .stat-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.3rem; }
-  .stat-value { font-size: 0.9rem; color: var(--text); }
-  .stat-detail { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  #about .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+  .about-text p{color:var(--muted);margin-bottom:1rem;font-weight:300;font-size:0.97rem}
+  .about-text p strong{color:var(--text);font-weight:500}
+  .about-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;padding:0.3rem 0.8rem;border:1px solid var(--border);color:var(--muted);border-radius:2px;transition:all 0.2s}
+  .tag:hover{border-color:var(--gold-dim);color:var(--gold)}
+  .edu-block{margin-bottom:1.6rem}
+  .edu-block .school{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--white)}
+  .edu-block .degree{font-size:0.88rem;color:var(--muted);margin-top:0.2rem}
+  .edu-block .year{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--gold-dim);margin-top:0.2rem}
 
-  /* SECTIONS */
-  section { padding: 6rem 3rem; border-top: 1px solid var(--border); }
-  .section-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
-  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--white); margin-bottom: 3rem; font-weight: 600; }
-  .section-title span { font-style: italic; color: var(--gold); }
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+  .project-card{background:var(--surface);border:1px solid var(--border);padding:1.8rem;border-radius:3px;transition:border-color 0.2s,transform 0.2s;position:relative;overflow:hidden}
+  .project-card::after{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+  .project-card:hover{border-color:var(--gold-dim);transform:translateY(-3px)}
+  .project-card:hover::after{transform:scaleX(1)}
+  .project-tag{font-family:'IBM Plex Mono',monospace;font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem;display:inline-block}
+  .project-card h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--white);margin-bottom:0.7rem;font-weight:600}
+  .project-card p{font-size:0.86rem;color:var(--muted);font-weight:300;line-height:1.6}
+  .project-meta{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1.2rem}
+  .chip{font-family:'IBM Plex Mono',monospace;font-size:0.62rem;padding:0.2rem 0.6rem;background:rgba(200,169,90,0.08);color:var(--gold-dim);border:1px solid rgba(200,169,90,0.2);border-radius:2px}
+  .project-link{display:inline-flex;align-items:center;gap:0.4rem;margin-top:1.2rem;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);text-decoration:none;transition:gap 0.2s}
+  .project-link:hover{gap:0.7rem}
 
-  /* ABOUT */
-  #about .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-  .about-text p { color: var(--muted); margin-bottom: 1rem; font-weight: 300; font-size: 0.97rem; }
-  .about-text p strong { color: var(--text); font-weight: 500; }
-  .about-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
-  .tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; letter-spacing: 0.08em; padding: 0.3rem 0.8rem; border: 1px solid var(--border); color: var(--muted); border-radius: 2px; transition: all 0.2s; }
-  .tag:hover { border-color: var(--gold-dim); color: var(--gold); }
-  .edu-block { margin-bottom: 1.6rem; }
-  .edu-block .school { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--white); }
-  .edu-block .degree { font-size: 0.88rem; color: var(--muted); margin-top: 0.2rem; }
-  .edu-block .year { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; color: var(--gold-dim); margin-top: 0.2rem; }
+  .timeline{position:relative;padding-left:2rem}
+  .timeline::before{content:'';position:absolute;top:0;bottom:0;left:0;width:1px;background:var(--border)}
+  .timeline-item{position:relative;margin-bottom:2.8rem}
+  .timeline-item::before{content:'';position:absolute;left:-2rem;top:0.45rem;width:7px;height:7px;border-radius:50%;background:var(--gold);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--gold-dim)}
+  .timeline-date{font-family:'IBM Plex Mono',monospace;font-size:0.67rem;letter-spacing:0.12em;color:var(--gold-dim);margin-bottom:0.3rem;text-transform:uppercase}
+  .timeline-role{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--white);font-weight:600}
+  .timeline-company{font-size:0.88rem;color:var(--muted);margin-bottom:0.7rem}
+  .timeline-bullets{list-style:none}
+  .timeline-bullets li{font-size:0.86rem;color:var(--muted);padding:0.2rem 0 0.2rem 1.2rem;position:relative;font-weight:300}
+  .timeline-bullets li::before{content:'—';position:absolute;left:0;color:var(--gold-dim);font-size:0.75rem}
 
-  /* PROJECTS */
-  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
-  .project-card { background: var(--surface); border: 1px solid var(--border); padding: 1.8rem; border-radius: 3px; transition: border-color 0.2s, transform 0.2s; position: relative; overflow: hidden; }
-  .project-card::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
-  .project-card:hover { border-color: var(--gold-dim); transform: translateY(-3px); }
-  .project-card:hover::after { transform: scaleX(1); }
-  .project-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; display: inline-block; }
-  .project-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--white); margin-bottom: 0.7rem; font-weight: 600; }
-  .project-card p { font-size: 0.86rem; color: var(--muted); font-weight: 300; line-height: 1.6; }
-  .project-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; }
-  .chip { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; padding: 0.2rem 0.6rem; background: rgba(200,169,90,0.08); color: var(--gold-dim); border: 1px solid rgba(200,169,90,0.2); border-radius: 2px; }
-  .project-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1.2rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); text-decoration: none; transition: gap 0.2s; }
-  .project-link:hover { gap: 0.7rem; }
+  .pub-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gold-dim);padding:1.6rem 2rem;margin-bottom:1.2rem;border-radius:3px;transition:border-left-color 0.2s}
+  .pub-card:hover{border-left-color:var(--gold)}
+  .pub-venue{font-family:'IBM Plex Mono',monospace;font-size:0.67rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem}
+  .pub-title{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--white);font-weight:600;margin-bottom:0.4rem}
+  .pub-authors{font-size:0.84rem;color:var(--muted);margin-bottom:0.6rem}
+  .pub-abstract{font-size:0.84rem;color:var(--muted);font-weight:300;line-height:1.65}
+  .pub-links{display:flex;gap:1rem;margin-top:1rem}
+  .pub-link{font-family:'IBM Plex Mono',monospace;font-size:0.67rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-dim);text-decoration:none;border-bottom:1px solid transparent;transition:all 0.2s}
+  .pub-link:hover{color:var(--gold);border-bottom-color:var(--gold)}
 
-  /* EXPERIENCE */
-  .timeline { position: relative; padding-left: 2rem; }
-  .timeline::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--border); }
-  .timeline-item { position: relative; margin-bottom: 2.8rem; }
-  .timeline-item::before { content: ''; position: absolute; left: -2rem; top: 0.45rem; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); border: 2px solid var(--bg); box-shadow: 0 0 0 1px var(--gold-dim); }
-  .timeline-date { font-family: 'IBM Plex Mono', monospace; font-size: 0.67rem; letter-spacing: 0.12em; color: var(--gold-dim); margin-bottom: 0.3rem; text-transform: uppercase; }
-  .timeline-role { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--white); font-weight: 600; }
-  .timeline-company { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.7rem; }
-  .timeline-bullets { list-style: none; }
-  .timeline-bullets li { font-size: 0.86rem; color: var(--muted); padding: 0.2rem 0 0.2rem 1.2rem; position: relative; font-weight: 300; }
-  .timeline-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--gold-dim); font-size: 0.75rem; }
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem}
+  .skill-group-label{font-family:'IBM Plex Mono',monospace;font-size:0.67rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border)}
+  .skill-item{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.65rem}
+  .skill-name{font-size:0.84rem;color:var(--text)}
+  .skill-bar-wrap{width:100px;height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+  .skill-bar{height:100%;background:linear-gradient(90deg,var(--gold-dim),var(--gold));border-radius:2px;animation:growBar 1s ease both;animation-delay:0.3s}
+  @keyframes growBar{from{width:0}}
 
-  /* PUBLICATIONS */
-  .pub-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--gold-dim); padding: 1.6rem 2rem; margin-bottom: 1.2rem; border-radius: 3px; transition: border-left-color 0.2s; }
-  .pub-card:hover { border-left-color: var(--gold); }
-  .pub-venue { font-family: 'IBM Plex Mono', monospace; font-size: 0.67rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
-  .pub-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--white); font-weight: 600; margin-bottom: 0.4rem; }
-  .pub-authors { font-size: 0.84rem; color: var(--muted); margin-bottom: 0.6rem; }
-  .pub-abstract { font-size: 0.84rem; color: var(--muted); font-weight: 300; line-height: 1.65; }
-  .pub-links { display: flex; gap: 1rem; margin-top: 1rem; }
-  .pub-link { font-family: 'IBM Plex Mono', monospace; font-size: 0.67rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-dim); text-decoration: none; border-bottom: 1px solid transparent; transition: all 0.2s; }
-  .pub-link:hover { color: var(--gold); border-bottom-color: var(--gold); }
+  #contact .inner{max-width:560px}
+  .contact-intro{color:var(--muted);font-weight:300;margin-bottom:2rem;font-size:0.97rem}
+  .contact-grid{display:flex;flex-direction:column;gap:0.8rem;margin-bottom:2.5rem}
+  .contact-row{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:var(--surface);border:1px solid var(--border);border-radius:3px;text-decoration:none;color:var(--text);transition:all 0.2s}
+  .contact-row:hover{border-color:var(--gold-dim)}
+  .contact-icon{font-size:1rem;width:2rem;text-align:center;color:var(--gold)}
+  .contact-label{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);width:80px;flex-shrink:0}
+  .contact-value{font-size:0.9rem;color:var(--text)}
 
-  /* SKILLS */
-  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
-  .skill-group-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.67rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
-  .skill-item { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.65rem; }
-  .skill-name { font-size: 0.84rem; color: var(--text); }
-  .skill-bar-wrap { width: 100px; height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
-  .skill-bar { height: 100%; background: linear-gradient(90deg, var(--gold-dim), var(--gold)); border-radius: 2px; animation: growBar 1s ease both; animation-delay: 0.3s; }
-  @keyframes growBar { from { width: 0; } }
+  footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.08em}
 
-  /* CONTACT */
-  #contact .inner { max-width: 560px; }
-  .contact-intro { color: var(--muted); font-weight: 300; margin-bottom: 2rem; font-size: 0.97rem; }
-  .contact-grid { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2.5rem; }
-  .contact-row { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 3px; text-decoration: none; color: var(--text); transition: all 0.2s; }
-  .contact-row:hover { border-color: var(--gold-dim); }
-  .contact-icon { font-size: 1rem; width: 2rem; text-align: center; color: var(--gold); }
-  .contact-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); width: 80px; flex-shrink: 0; }
-  .contact-value { font-size: 0.9rem; color: var(--text); }
-
-  /* FOOTER */
-  footer { padding: 2rem 3rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; color: var(--muted); letter-spacing: 0.08em; }
-
-  /* RESPONSIVE */
-  @media (max-width: 768px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { display: none; }
-    .hamburger { display: flex; }
-    #hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
-    .hero-right { display: none; }
-    section { padding: 4rem 1.5rem; }
-    #about .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  @media(max-width:768px){
+    nav{padding:1rem 1.5rem}
+    .nav-links{display:none}
+    .hamburger{display:flex}
+    #hero{grid-template-columns:1fr;padding:6rem 1.5rem 3rem}
+    .hero-right{display:none}
+    section{padding:4rem 1.5rem}
+    #about .about-grid{grid-template-columns:1fr;gap:2rem}
+    footer{flex-direction:column;gap:0.5rem;text-align:center}
   }
 </style>
 </head>
@@ -222,7 +184,7 @@
     <div class="hero-cta-row">
       <a href="#projects" class="btn btn-primary">View Projects</a>
       <a href="#contact" class="btn btn-ghost">Get in Touch</a>
-      <a href="https://github.com/vigp17" target="_blank" class="btn btn-cv">↓ GitHub</a>
+      <a href="https://github.com/vigp17" target="_blank" class="btn btn-cv">&#8595; GitHub</a>
     </div>
   </div>
   <div class="hero-right">
@@ -233,24 +195,24 @@
     </div>
     <div class="stat-card">
       <div class="stat-label">Domain Expertise</div>
-      <div class="stat-value">ADAS System Integration &amp; V&V</div>
-      <div class="stat-detail">AEB · ACC · Lane Keeping · Highway Assist</div>
+      <div class="stat-value">ADAS System Integration &amp; V&amp;V</div>
+      <div class="stat-detail">AEB &middot; ACC &middot; Lane Keeping &middot; Highway Assist</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Targeting</div>
       <div class="stat-value">Quant Finance &amp; AI Research Roles</div>
-      <div class="stat-detail">Jane Street · Citadel · Two Sigma · Anthropic</div>
+      <div class="stat-detail">Jane Street &middot; Citadel &middot; Two Sigma &middot; Anthropic</div>
     </div>
   </div>
 </section>
 
 <section id="about">
-  <div class="section-label">// 01 — About</div>
+  <div class="section-label">// 01 &mdash; About</div>
   <div class="section-title">Who I <span>Am</span></div>
   <div class="about-grid">
     <div class="about-text">
       <p>I am an <strong>ADAS and Autonomous Vehicles Engineer</strong> with industry experience at <strong>Aptiv</strong> and <strong>Magna Electronics</strong>, specializing in vehicle system integration, testing, and validation for advanced driver-assistance features.</p>
-      <p>Alongside my automotive work, I have been building a rigorous foundation in <strong>machine learning, reinforcement learning, and quantitative finance</strong> — developing research-grade systems that combine Bayesian inference, deep learning, and distributional RL for portfolio optimization.</p>
+      <p>Alongside my automotive work, I have been building a rigorous foundation in <strong>machine learning, reinforcement learning, and quantitative finance</strong> &mdash; developing research-grade systems that combine Bayesian inference, deep learning, and distributional RL for portfolio optimization.</p>
       <p>My research interest lies at the boundary of uncertainty quantification, financial regime detection, and sequential decision-making under distributional shift.</p>
       <div class="about-tags">
         <span class="tag">Reinforcement Learning</span>
@@ -272,13 +234,13 @@
       </div>
       <div class="edu-block">
         <div class="school">Manipal Institute of Technology</div>
-        <div class="degree">B.Tech — Electronics &amp; Communication Engineering</div>
+        <div class="degree">B.Tech &mdash; Electronics &amp; Communication Engineering</div>
         <div class="year">Manipal, India</div>
       </div>
       <div style="margin-top:2rem;">
         <div class="section-label" style="margin-bottom:1rem;">Interests</div>
-        <p style="font-size:0.86rem; color:var(--muted); font-weight:300; line-height:1.7;">
-          Kaggle competitions · Academic research publishing · Options &amp; derivatives theory · Linear algebra for ML · Generative modeling
+        <p style="font-size:0.86rem;color:var(--muted);font-weight:300;line-height:1.7;">
+          Kaggle competitions &middot; Academic research publishing &middot; Options &amp; derivatives theory &middot; Linear algebra for ML &middot; Generative modeling
         </p>
       </div>
     </div>
@@ -286,20 +248,20 @@
 </section>
 
 <section id="projects">
-  <div class="section-label">// 02 — Projects</div>
+  <div class="section-label">// 02 &mdash; Projects</div>
   <div class="section-title">Selected <span>Work</span></div>
   <div class="projects-grid">
     <div class="project-card">
-      <span class="project-tag">RL · Finance</span>
-      <h3>UARC — Portfolio Optimization via Distributional RL</h3>
+      <span class="project-tag">RL &middot; Finance</span>
+      <h3>UARC &mdash; Portfolio Optimization via Distributional RL</h3>
       <p>Uncertainty-Aware Regime-Conditioned RL pipeline combining iTransformer encoding, FiLM conditioning, IQN distributional RL, and Bayesian HMM regime detection for portfolio management. Key finding: iTransformer implicitly subsumes HMM regime signals.</p>
       <div class="project-meta">
         <span class="chip">PyTorch</span><span class="chip">IQN</span><span class="chip">iTransformer</span><span class="chip">FiLM</span><span class="chip">Bayesian HMM</span>
       </div>
-      <a href="https://github.com/vigp17/UARC-Portfolio-RL" target="_blank" class="project-link">GitHub →</a>
+      <a href="https://github.com/vigp17/UARC-Portfolio-RL" target="_blank" class="project-link">GitHub &rarr;</a>
     </div>
     <div class="project-card">
-      <span class="project-tag">ML · Finance</span>
+      <span class="project-tag">ML &middot; Finance</span>
       <h3>HMM Market Regime Detection Engine</h3>
       <p>Hidden Markov Model system for detecting latent market regimes in financial time series. Achieved Sharpe ratio of 0.86 vs. 0.44 for buy-and-hold. Identified as a strong patent candidate in AI/Fintech.</p>
       <div class="project-meta">
@@ -307,7 +269,7 @@
       </div>
     </div>
     <div class="project-card">
-      <span class="project-tag">Statistics · Finance</span>
+      <span class="project-tag">Statistics &middot; Finance</span>
       <h3>Statistical Arbitrage System</h3>
       <p>Pairs trading framework using Kalman filters for dynamic hedge ratio estimation, with cointegration-based pair selection and real-time signal generation.</p>
       <div class="project-meta">
@@ -326,12 +288,12 @@
 </section>
 
 <section id="experience">
-  <div class="section-label">// 03 — Experience</div>
+  <div class="section-label">// 03 &mdash; Experience</div>
   <div class="section-title">Professional <span>History</span></div>
   <div class="timeline">
     <div class="timeline-item">
       <div class="timeline-date">Recent</div>
-      <div class="timeline-role">Integration &amp; Test Engineer — ADAS</div>
+      <div class="timeline-role">Integration &amp; Test Engineer &mdash; ADAS</div>
       <div class="timeline-company">Aptiv</div>
       <ul class="timeline-bullets">
         <li>Vehicle system integration and end-to-end validation for ADAS features</li>
@@ -354,22 +316,22 @@
 </section>
 
 <section id="publications">
-  <div class="section-label">// 04 — Research</div>
+  <div class="section-label">// 04 &mdash; Research</div>
   <div class="section-title">Publications &amp; <span>Research</span></div>
   <div class="pub-card">
-    <div class="pub-venue">ACM ICAIF 2026 — Submission in Progress</div>
+    <div class="pub-venue">ACM ICAIF 2026 &mdash; Submission in Progress</div>
     <div class="pub-title">Uncertainty-Aware Regime-Conditioned Reinforcement Learning for Portfolio Management</div>
     <div class="pub-authors">Vignesh Pai</div>
-    <div class="pub-abstract">Proposes a portfolio optimization framework combining Bayesian Hidden Markov Model regime detection, iTransformer-based temporal encoding, FiLM conditioning, and Implicit Quantile Network (IQN) distributional reinforcement learning. A core finding demonstrates that the iTransformer encoder implicitly subsumes HMM regime information, rendering explicit posterior conditioning redundant — reframed as the paper's primary empirical contribution.</div>
+    <div class="pub-abstract">Proposes a portfolio optimization framework combining Bayesian Hidden Markov Model regime detection, iTransformer-based temporal encoding, FiLM conditioning, and Implicit Quantile Network (IQN) distributional reinforcement learning. A core finding demonstrates that the iTransformer encoder implicitly subsumes HMM regime information, rendering explicit posterior conditioning redundant &mdash; reframed as the paper's primary empirical contribution.</div>
     <div class="pub-links">
       <a href="https://github.com/vigp17/UARC-Portfolio-RL" target="_blank" class="pub-link">Code</a>
-      <span class="pub-link" style="cursor:default; opacity:0.5;">arXiv (Pending Endorsement)</span>
+      <span class="pub-link" style="cursor:default;opacity:0.5;">arXiv (Pending Endorsement)</span>
     </div>
   </div>
 </section>
 
 <section id="skills">
-  <div class="section-label">// 05 — Skills</div>
+  <div class="section-label">// 05 &mdash; Skills</div>
   <div class="section-title">Technical <span>Expertise</span></div>
   <div class="skills-grid">
     <div class="skill-group">
@@ -390,7 +352,7 @@
     </div>
     <div class="skill-group">
       <div class="skill-group-label">ADAS / Autonomous Vehicles</div>
-      <div class="skill-item"><span class="skill-name">System Integration &amp; V&V</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">System Integration &amp; V&amp;V</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div></div>
       <div class="skill-item"><span class="skill-name">AEB / ACC / LKA</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
       <div class="skill-item"><span class="skill-name">Sensor Fusion</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
       <div class="skill-item"><span class="skill-name">Highway Assist</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
@@ -408,41 +370,40 @@
 </section>
 
 <section id="contact">
-  <div class="section-label">// 06 — Contact</div>
+  <div class="section-label">// 06 &mdash; Contact</div>
   <div class="section-title">Get in <span>Touch</span></div>
   <div class="inner">
     <p class="contact-intro">Open to research collaborations, quantitative finance roles, and ADAS/AV engineering opportunities. Feel free to reach out via any of the channels below.</p>
     <div class="contact-grid">
       <a href="https://github.com/vigp17" target="_blank" class="contact-row">
-        <span class="contact-icon">⌥</span>
+        <span class="contact-icon">&#8997;</span>
         <span class="contact-label">GitHub</span>
         <span class="contact-value">github.com/vigp17</span>
       </a>
       <a href="mailto:vigneshpaib@gmail.com" class="contact-row">
-        <span class="contact-icon">✉</span>
+        <span class="contact-icon">&#9993;</span>
         <span class="contact-label">Email</span>
         <span class="contact-value">vigneshpaib@gmail.com</span>
       </a>
-      <a href="https://linkedin.com/in/vigneshpai" target="_blank" class="contact-row">
-        <span class="contact-icon">↗</span>
+      <a href="https://www.linkedin.com/in/vigneshpaib/" target="_blank" class="contact-row">
+        <span class="contact-icon">&#8599;</span>
         <span class="contact-label">LinkedIn</span>
-        <span class="contact-value">linkedin.com/in/vigneshpai</span>
+        <span class="contact-value">linkedin.com/in/vigneshpaib</span>
       </a>
     </div>
-    <a href="#hero" class="btn btn-ghost">↑ Back to Top</a>
+    <a href="#hero" class="btn btn-ghost">&#8593; Back to Top</a>
   </div>
 </section>
 
 <footer>
-  <span>© 2026 Vignesh Pai</span>
-  <span>ADAS Engineer · ML Researcher · Quant Finance</span>
+  <span>&copy; 2026 Vignesh Pai</span>
+  <span>ADAS Engineer &middot; ML Researcher &middot; Quant Finance</span>
 </footer>
 
 <script>
-  // Hamburger
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
-  hamburger.addEventListener('click', () => {
+  var hamburger = document.getElementById('hamburger');
+  var mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', function() {
     hamburger.classList.toggle('open');
     mobileMenu.classList.toggle('open');
   });
@@ -450,30 +411,26 @@
     hamburger.classList.remove('open');
     mobileMenu.classList.remove('open');
   }
-
-  // Scroll fade-in
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
       if (e.isIntersecting) {
         e.target.style.opacity = '1';
         e.target.style.transform = 'translateY(0)';
       }
     });
   }, { threshold: 0.1 });
-  document.querySelectorAll('.project-card, .timeline-item, .pub-card, .skill-group').forEach(el => {
+  document.querySelectorAll('.project-card, .timeline-item, .pub-card, .skill-group').forEach(function(el) {
     el.style.opacity = '0';
     el.style.transform = 'translateY(20px)';
     el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
     observer.observe(el);
   });
-
-  // Active nav highlight
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id'); });
-    navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+  var sections = document.querySelectorAll('section[id]');
+  var navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', function() {
+    var current = '';
+    sections.forEach(function(s) { if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id'); });
+    navLinks.forEach(function(a) { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
   });
 </script>
 </body>
